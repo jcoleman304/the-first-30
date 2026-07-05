@@ -1,0 +1,12 @@
+{
+  "name": "The First 30",
+  "short_name": "First 30",
+  "description": "A peer support companion for your first 30 days. Recovery begins here.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5FAFE",
+  "theme_color": "#2785CF",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

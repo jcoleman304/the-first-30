@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    /* Dawn gradient: page background fades from dawn at top to white. */
+    background: linear-gradient(180deg, theme('colors.dawn') 0%, #ffffff 55%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  /* Visible keyboard focus everywhere. Spec §11. */
+  :focus-visible {
+    outline: 3px solid theme('colors.blue-sky');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-card shadow-sm ring-1 ring-blue-tint;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-card bg-blue-primary px-5 py-3
+           font-semibold text-white transition hover:brightness-105 active:brightness-95
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-card bg-blue-tint px-5 py-3
+           font-semibold text-blue-primary transition hover:brightness-95
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .link {
+    @apply text-blue-sky underline underline-offset-2 hover:brightness-110;
+  }
+
+  .field {
+    @apply w-full rounded-card border border-blue-tint bg-white px-4 py-3 text-ink
+           placeholder:text-grey focus:border-blue-sky focus:outline-none;
+  }
+}
+
+/* Respect reduced-motion. Spec §11. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
