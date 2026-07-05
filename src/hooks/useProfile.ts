@@ -41,6 +41,12 @@ export function useUpdateProfile() {
       if (error) throw error
       return data
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['profile', user?.id] }),
+    onSuccess: (data) => {
+      // Write the returned row straight into the cache so guards (e.g. RequireOnboarded)
+      // read fresh data immediately — avoids a stale-while-revalidate redirect race where
+      // the guard runs before the background refetch lands.
+      qc.setQueryData(['profile', user?.id], data)
+      qc.invalidateQueries({ queryKey: ['profile', user?.id] })
+    },
   })
 }
